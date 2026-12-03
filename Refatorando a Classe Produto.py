@@ -32,3 +32,19 @@ p = Produto("Notebook", 1000, 50)
 print(p.get_nome())
 print(p.get_preco())
 print(p.get_estoque())
+
+
+from datetime import date
+class ProdutoPerecivel(Produto):
+    def __init__(self, nome, preco,estoque,data_validade):
+        super().__init__(nome, preco, estoque)
+        self.__validade = data_validade
+        
+    def get_data_validade(self):
+        return self.__validade
+    
+    def set_data_validade(self, data):
+        if insistance(data, date):
+            self.__validade = data
+        else:
+            print(" data_validade deve ser um objeto date(aaaa, mm, dd)")
