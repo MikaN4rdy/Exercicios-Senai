@@ -48,3 +48,16 @@ class ProdutoPerecivel(Produto):
             self.__validade = data
         else:
             print(" data_validade deve ser um objeto date(aaaa, mm, dd)")
+            
+    def esta_vencido(self):
+        #Retorna True se o produto está vencido.
+        return date.today() > self.__validade
+    
+    
+    def exibir(self):
+        super().exibir()
+        print(f"Validade: {self.__validade}")
+        if self.esta_vencido():
+            print(" PRODUTO VENCIDO!")
+        else:
+            print(" Produto dentro do prazo.")
