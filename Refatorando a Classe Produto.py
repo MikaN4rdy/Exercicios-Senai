@@ -1,3 +1,7 @@
+
+from datetime import date
+
+
 class Produto:
 
     def __init__(self, nome, preco, estoque):
@@ -26,38 +30,48 @@ class Produto:
         else:
             print("Estoque não pode ser negativo. Operação ignorada.")
 
-
-p = Produto("Notebook", 1000, 50)
-
-print(p.get_nome())
-print(p.get_preco())
-print(p.get_estoque())
+    def exibir(self):
+        print(f"Nome: {self.__nome}")
+        print(f"Preço: R$ {self.__preco}")
+        print(f"Estoque: {self.__estoque}")
 
 
-from datetime import date
 class ProdutoPerecivel(Produto):
-    def __init__(self, nome, preco,estoque,data_validade):
+
+    def __init__(self, nome, preco, estoque, data_validade):
         super().__init__(nome, preco, estoque)
         self.__validade = data_validade
-        
+
     def get_data_validade(self):
         return self.__validade
-    
+
     def set_data_validade(self, data):
-        if insistance(data, date):
+        if isinstance(data, date):
             self.__validade = data
         else:
-            print(" data_validade deve ser um objeto date(aaaa, mm, dd)")
-            
+            print("Data de validade deve ser um objeto date.")
+
     def esta_vencido(self):
-        #Retorna True se o produto está vencido.
         return date.today() > self.__validade
-    
-    
+
     def exibir(self):
         super().exibir()
+
         print(f"Validade: {self.__validade}")
-        if self.esta_vencido():
-            print(" PRODUTO VENCIDO!")
-        else:
-            print(" Produto dentro do prazo.")
+
+        status = "VENCIDO" if self.esta_vencido() else "No prazo"
+        print(f"Status: {status}")
+
+
+# Criando um produto normal
+p = Produto("Notebook", 1000, 50)
+
+print("--- PRODUTO NORMAL ---")
+p.exibir()
+
+
+# Criando um produto perecível
+pp1 = ProdutoPerecivel("Macarrão", 55, 10, date(2026, 10, 20))
+
+print("\n--- PRODUTO PERECÍVEL ---")
+pp1.exibir()
