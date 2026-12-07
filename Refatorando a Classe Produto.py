@@ -75,3 +75,24 @@ pp1 = ProdutoPerecivel("Macarrão", 55, 10, date(2026, 10, 20))
 
 print("\n--- PRODUTO PERECÍVEL ---")
 pp1.exibir()
+
+class ProdutoEletronico(Produto):
+    def __init__(self, nome, preco, estoque, garantia_meses):
+        super().__init__(nome, preco, estoque)
+        self.__garantia = garantia_meses
+    def get_garantia_meses(self):
+        return self.__garantia
+
+    def set_garantia_meses(self, meses):
+        if meses >= 0:
+            self.__garantia = meses
+            print(f"Esse produto tem: {self.get__garantia} de garantia")
+        else:
+            print("Garantia inválida")
+    def exibir(self):
+        super().exibir()
+        print(f"Garantia: {self.get_garantia_meses()} meses")
+
+
+Tv = ProdutoEletronico("Televisão 45 polegadas", 2000, 50, 5)
+Tv.exibir()
