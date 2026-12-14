@@ -59,3 +59,51 @@ class Aluno:
         print(f"Idade: {self.get_idade()}")
         print(f"Peso: {self.get_peso_kg()}")
         print(f"Mensalidade: {self.get_mensalidade()}")
+
+alunos = []
+
+while True:
+
+    print("===== MENU =====")
+    print("1 - Cadastrar aluno")
+    print("2 - Exibir alunos")
+    print("3 - Finalizar programa")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+
+        nome = input("Digite o nome do aluno: ")
+        idade = int(input("Digite a idade do aluno: "))
+        peso_kg = float(input("Digite o kg do aluno: "))
+        mensalidade = float(input("Digite a mensalidade do aluno: "))
+
+        aluno = Aluno(nome, idade, peso_kg, mensalidade)
+
+        alunos.append(aluno)
+
+        print(f"Aluno {nome} cadastrado!")
+        print("")
+
+    elif opcao == "2":
+
+        print("")
+        print("*** Alunos cadastrados ***")
+        print("")
+
+        for aluno in alunos:
+            print(f"Nome: {aluno.get_nome()}")
+            print(f"Idade: {aluno.get_idade()}")
+            print(f"Peso: {aluno.get_peso_kg()}")
+            print(f"Mensalidade: R$ {aluno.get_mensalidade():.2f}")
+            print("--------------------")
+
+    elif opcao == "3":
+
+        print("Finalizando o programa...")
+        break
+
+    else:
+
+        print("Opção inválida!")
+        print("")
